@@ -140,23 +140,12 @@ const technicalComponentDefinitions = {
    ========================================================= */
 const technicalComponentAliases = {
 
-    "عنبر الطلمبات العكرة":
-        "عنبر طلمبات العكرة",
-
-    "عنبر الطلمبات المرشحة":
-        "عنبر طلمبات المرشحة",
-
-    "عنبر الطلمبات العكرة والمرشحة":
-        "عنبر طلمبات المياه العكرة والمرشحة",
-
-    "منظومة الكلور":
-        "عنبر الكلور",
-
-    "احواض الترسيب":
-        "أحواض الترسيب",
-
-    "اجهزة القياس والتصرف":
-        "أجهزة القياس والتصرف"
+    "عنبر الطلمبات العكرة" :"عنبر طلمبات العكرة",
+    "عنبر الطلمبات المرشحة" :"عنبر طلمبات المرشحة",
+    "عنبر الطلمبات العكرة والمرشحة" :"عنبر طلمبات المياه العكرة والمرشحة",
+    "منظومة الكلور" :"عنبر الكلور",
+    "احواض الترسيب" :"أحواض الترسيب",
+    "اجهزة القياس والتصرف" :"أجهزة القياس والتصرف"
 };
 /* =========================================================
    GET CANONICAL COMPONENT NAME
@@ -277,17 +266,13 @@ function createTechnicalTable(container, options) {
     thead.appendChild(headerRow);
 
     const tbody = document.createElement("tbody");
-
     table.appendChild(thead);
     table.appendChild(tbody);
-
     wrapper.appendChild(table);
     section.appendChild(wrapper);
-
     container.appendChild(section);
 
     const rows = Array.isArray(options.data)? options.data: [];
-
     if (rows.length > 0) {
         rows.forEach(rowData => {
             addTechnicalTableRow(tbody, options.columns, rowData);
@@ -301,7 +286,6 @@ function createTechnicalTable(container, options) {
         addActions.className = "technical-add-row-actions";
 
         const addButton = document.createElement("button");
-
         addButton.type ="button";
         addButton.className = "technical-add-row-button";
         addButton.textContent = "+ إضافة صف";
@@ -310,7 +294,6 @@ function createTechnicalTable(container, options) {
                 );
             }
         );
-
         addActions.appendChild(addButton);
         section.appendChild(addActions);
     }
@@ -319,246 +302,115 @@ function createTechnicalTable(container, options) {
 /* =========================================================
    ADD TABLE ROW
    ========================================================= */
-
-function addTechnicalTableRow(
-    tbody,
-    columns,
-    savedData = {}
-) {
-
-    const row =
-        document.createElement("tr");
-
+function addTechnicalTableRow(tbody, columns, savedData = {}) {
+    const row = document.createElement("tr");
     (columns || []).forEach(column => {
-
-        const cell =
-            document.createElement("td");
-
+        const cell = document.createElement("td");
         let input;
-
         /* =================================================
            STATIC
            ================================================= */
-
         if (column.type === "static") {
-
-            const staticValue =
-                document.createElement("span");
-
-            staticValue.className =
-                "technical-static-value";
-
-            staticValue.textContent =
-                savedData[column.key] ??
-                column.defaultValue ??
-                "";
-
-            cell.appendChild(
-                staticValue
-            );
-
+            const staticValue = document.createElement("span");
+            staticValue.className = "technical-static-value";
+            staticValue.textContent = savedData[column.key] ?? column.defaultValue ?? "";
+            cell.appendChild(staticValue);
             row.appendChild(cell);
-
             return;
         }
-
-
         /* =================================================
            SELECT
            ================================================= */
-
         if (column.type === "select") {
-
-            input =
-                document.createElement("select");
-
-            const emptyOption =
-                document.createElement("option");
-
+            input = document.createElement("select");
+            const emptyOption = document.createElement("option");
             emptyOption.value = "";
             emptyOption.textContent = "Select";
+            input.appendChild(emptyOption);
+            (column.options || []).forEach(option => {
 
-            input.appendChild(
-                emptyOption
-            );
-
-            (column.options || [])
-                .forEach(option => {
-
-                    const opt =
-                        document.createElement("option");
-
-                    if (
-                        typeof option === "object" &&
-                        option !== null
-                    ) {
-
-                        opt.value =
-                            option.value ?? "";
-
-                        opt.textContent =
-                            option.label ??
-                            option.value ??
-                            "";
-
+                    const opt = document.createElement("option");
+                    if (typeof option === "object" && option !== null) {
+                        opt.value = option.value ?? "";
+                        opt.textContent = option.label ??
+                                          option.value ??
+                                          "";
                     } else {
-
-                        opt.value =
-                            String(option);
-
+                        opt.value = String(option);
                         opt.textContent =
                             String(option);
                     }
-
                     input.appendChild(opt);
                 });
         }
-
-
         /* =================================================
            TEXTAREA
            ================================================= */
-
-        else if (
-            column.type === "textarea"
-        ) {
-
-            input =
-                document.createElement(
-                    "textarea"
-                );
+        else if (column.type === "textarea") {
+            input = document.createElement("textarea");
         }
-
-
         /* =================================================
            INPUT
            ================================================= */
-
         else {
-
-            input =
-                document.createElement("input");
-
-            input.type =
-                column.type || "text";
+            input = document.createElement("input");
+            input.type = column.type || "text";
         }
-
-
         /* =================================================
            NUMBER SETTINGS
            ================================================= */
-
         if (column.type === "number") {
-
-            input.min =
-                column.min ?? "0";
-
-            input.step =
-                column.step ?? "any";
+            input.min = column.min ?? "0";
+            input.step = column.step ?? "any";
         }
-
-
         /* =================================================
            CHECKBOX
            ================================================= */
-
         if (column.type === "checkbox") {
-
-            input.checked =
-                Boolean(
-                    savedData[column.key]
-                );
-
+            input.checked = Boolean(savedData[column.key]);
         } else {
-
-            input.value =
-                savedData[column.key] ?? "";
+            input.value = savedData[column.key] ?? "";
         }
-
-
-        input.dataset.key =
-            column.key;
-
-
+        input.dataset.key = column.key;
         cell.appendChild(input);
-
         row.appendChild(cell);
     });
-
-
     /* =====================================================
        DELETE
        ===================================================== */
-
-    const deleteCell =
-        document.createElement("td");
-
-    const deleteButton =
-        document.createElement("button");
-
-    deleteButton.type =
-        "button";
-
-    deleteButton.className =
-        "technical-delete-row";
-
-    deleteButton.textContent =
-        "🗑";
-
-    deleteButton.addEventListener(
-        "click",
-        function () {
-
+    const deleteCell = document.createElement("td");
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "technical-delete-row";
+    deleteButton.textContent = "🗑";
+    deleteButton.addEventListener("click", function () {
             row.remove();
-
-            /*
-             * لا نضيف صفًا جديدًا تلقائيًا هنا.
-             * عند الحفظ سيتم اعتبار الجدول فارغًا.
-             */
+            /** لا نضيف صفًا جديدًا تلقائيًا هنا.
+             * عند الحفظ سيتم اعتبار الجدول فارغًا.*/
         }
     );
 
-    deleteCell.appendChild(
-        deleteButton
-    );
-
-    row.appendChild(
-        deleteCell
-    );
-
+    deleteCell.appendChild(deleteButton);
+    row.appendChild(deleteCell);
     tbody.appendChild(row);
 }
-
-
 /* =========================================================
    CHECK WHETHER A TABLE ROW IS EMPTY
    ========================================================= */
-
 function isTechnicalRowEmpty(row) {
 
-    const inputs =
-        row.querySelectorAll(
-            "input[data-key], select[data-key], textarea[data-key]"
-        );
-
+    const inputs = row.querySelectorAll("input[data-key], select[data-key], textarea[data-key]");
     if (!inputs.length) {
         return true;
     }
-
-    return Array.from(inputs)
-        .every(input => {
-
+    return Array.from(inputs).every(input => {
             if (input.type === "checkbox") {
                 return !input.checked;
             }
 
-            return String(
-                input.value ?? ""
-            ).trim() === "";
+            return String(input.value ?? "").trim() === "";
         });
 }
-
-
 /* =========================================================
    COLLECT GENERIC TABLE
    ========================================================= */
