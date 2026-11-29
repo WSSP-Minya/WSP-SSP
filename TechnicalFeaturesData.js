@@ -169,69 +169,37 @@ function getCanonicalTechnicalComponent(component) {
    ULTRAFILTRATION CHECK
    ========================================================= */
 function isUltrafiltrationSystem() {
-
-    const typeElement =
-        document.getElementById("type");
-
+    const typeElement = document.getElementById("type");
     if (!typeElement) {
         return false;
     }
-
-    const type =
-        String(typeElement.value || "");
-
-    const types =
-        type
-            .split("+")
-            .map(value => value.trim())
-            .filter(Boolean);
-
+    const type = String(typeElement.value || "");
+    const types = type.split("+").map(value => value.trim()).filter(Boolean);
     return types.includes("ترشيح فائق");
 }
 /* =========================================================
    UPDATE TECHNICAL FEATURES
    ========================================================= */
-
 function updateTechnicalFeatures() {
 
-    const container =
-        document.getElementById(
-            "technicalFeaturesComponents"
-        );
-
-    const emptyState =
-        document.getElementById(
-            "technicalFeaturesEmpty"
-        );
-
+    const container = document.getElementById("technicalFeaturesComponents");
+    const emptyState = document.getElementById("technicalFeaturesEmpty");
     if (!container) {
         return;
     }
-
     const selectedComponents = [];
-
-    document
-        .querySelectorAll(
-            '#componentsGrid input[type="checkbox"]:checked'
-        )
-        .forEach(checkbox => {
-
-            const value =
-                String(checkbox.value || "").trim();
-
+    document.querySelectorAll('#componentsGrid input[type="checkbox"]:checked').forEach(checkbox => {
+            const value = String(checkbox.value || "").trim();
             if (value) {
-                selectedComponents.push(value);
+               selectedComponents.push(value);
             }
         });
-
     container.innerHTML = "";
 
     if (selectedComponents.length === 0) {
-
         if (emptyState) {
             emptyState.style.display = "flex";
         }
-
         return;
     }
 
@@ -239,156 +207,76 @@ function updateTechnicalFeatures() {
         emptyState.style.display = "none";
     }
 
-  
-
     selectedComponents.forEach(component => {
-
-        
-
-        const definition =
-            technicalComponentDefinitions[component];
-
+        const definition = technicalComponentDefinitions[component];
         if (!definition) {
-
-            console.warn(
-                "No Technical Features definition for:",
-                component
-            );
-
+            console.warn("No Technical Features definition for:", component);
             return;
         }
+        const card = document.createElement("div");
 
-        const card =
-            document.createElement("div");
-
-        card.className =
-            "technical-component-card";
+        card.className = "technical-component-card";
         card.style.width = "100%";
         card.style.minWidth = "0";
         card.style.boxSizing = "border-box";
+        card.dataset.component = component;
+        const header = document.createElement("div");
+        header.className = "technical-component-header";
 
-        card.dataset.component =
-            component;
-
-        const header =
-            document.createElement("div");
-
-        header.className =
-            "technical-component-header";
-
-        const title =
-            document.createElement("h4");
-
-        title.className =
-            "technical-component-title";
-
-        title.textContent =
-            definition.title;
-
+        const title = document.createElement("h4");
+        title.className = "technical-component-title";
+        title.textContent = definition.title;
         header.appendChild(title);
-
-        const body =
-            document.createElement("div");
-
-        body.className =
-            "technical-component-body";
+       
+       const body = document.createElement("div");
+        body.className = "technical-component-body";
         body.style.width = "100%";
         body.style.minWidth = "0";
         body.style.boxSizing = "border-box";
 
-        const canonicalComponent =
-            getCanonicalTechnicalComponent(
-                component
-            );
+        const canonicalComponent = getCanonicalTechnicalComponent(component);
+        const savedData = technicalFeaturesData[component] || technicalFeaturesData[canonicalComponent] || null;
 
-        const savedData =
-            technicalFeaturesData[component] ||
-            technicalFeaturesData[canonicalComponent] ||
-            null;
-
-        definition.render(
-            body,
-            savedData
-        );
-
+        definition.render(body, savedData);
         card.appendChild(header);
         card.appendChild(body);
-
         container.appendChild(card);
     });
 }
-
-
 /* =========================================================
    CREATE TECHNICAL TABLE
    ========================================================= */
+function createTechnicalTable(container, options) {
 
-function createTechnicalTable(
-    container,
-    options
-) {
-
-    const section =
-        document.createElement("div");
-
-    section.className =
-        "technical-table-section";
-
+    const section = document.createElement("div");
+    section.className = "technical-table-section";
     if (options.title) {
-
-        const title =
-            document.createElement("div");
-
-        title.className =
-            "technical-subtitle";
-
-        title.textContent =
-            options.title;
-
+        const title = document.createElement("div");
+        title.className = "technical-subtitle";
+        title.textContent = options.title;
         section.appendChild(title);
     }
 
-    const wrapper =
-        document.createElement("div");
+    const wrapper = document.createElement("div");
+    wrapper.className = "technical-table-wrapper";
 
-    wrapper.className =
-        "technical-table-wrapper";
+    const table = document.createElement("table");
+    table.className = "technical-table";
 
-    const table =
-        document.createElement("table");
-
-    table.className =
-        "technical-table";
-
-    const thead =
-        document.createElement("thead");
-
-    const headerRow =
-        document.createElement("tr");
-
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
     (options.columns || []).forEach(column => {
-
-        const th =
-            document.createElement("th");
-
-        th.textContent =
-            column.label || "";
-
+        const th = document.createElement("th");
+        th.textContent = column.label || "";
         headerRow.appendChild(th);
     });
 
-    const deleteTh =
-        document.createElement("th");
-
-    deleteTh.textContent =
-        "حذف";
-
+    const deleteTh = document.createElement("th");
+    deleteTh.textContent = "حذف";
     headerRow.appendChild(deleteTh);
-
     thead.appendChild(headerRow);
 
-    const tbody =
-        document.createElement("tbody");
+    const tbody = document.createElement("tbody");
 
     table.appendChild(thead);
     table.appendChild(tbody);
@@ -398,70 +286,36 @@ function createTechnicalTable(
 
     container.appendChild(section);
 
-    const rows =
-        Array.isArray(options.data)
-            ? options.data
-            : [];
+    const rows = Array.isArray(options.data)? options.data: [];
 
     if (rows.length > 0) {
-
         rows.forEach(rowData => {
-
-            addTechnicalTableRow(
-                tbody,
-                options.columns,
-                rowData
-            );
+            addTechnicalTableRow(tbody, options.columns, rowData);
         });
-
     } else {
-
-        addTechnicalTableRow(
-            tbody,
-            options.columns
-        );
+        addTechnicalTableRow(tbody, options.columns);
     }
 
     if (options.addRow !== false) {
+        const addActions = document.createElement("div");
+        addActions.className = "technical-add-row-actions";
 
-        const addActions =
-            document.createElement("div");
+        const addButton = document.createElement("button");
 
-        addActions.className =
-            "technical-add-row-actions";
-
-        const addButton =
-            document.createElement("button");
-
-        addButton.type =
-            "button";
-
-        addButton.className =
-            "technical-add-row-button";
-
-        addButton.textContent =
-            "+ إضافة صف";
-
-        addButton.addEventListener(
-            "click",
-            function () {
-
-                addTechnicalTableRow(
-                    tbody,
-                    options.columns
+        addButton.type ="button";
+        addButton.className = "technical-add-row-button";
+        addButton.textContent = "+ إضافة صف";
+        addButton.addEventListener("click", function () {
+                addTechnicalTableRow(tbody, options.columns
                 );
             }
         );
 
         addActions.appendChild(addButton);
-
         section.appendChild(addActions);
     }
-
     return tbody;
 }
-
-
 /* =========================================================
    ADD TABLE ROW
    ========================================================= */
@@ -1003,31 +857,15 @@ function createTechnicalAttachments(
 /* =========================================================
    RAW WATER SUMP
    ========================================================= */
-
-function renderRawWaterSumpTechnicalFeatures(
-    container,
-    savedData = null
-) {
-
-    const data =
-        savedData || {
+function renderRawWaterSumpTechnicalFeatures(container, savedData = null) {
+    const data = savedData || {
             rows: [],
             attachments: []
         };
 
-    createTechnicalTable(
-        container,
-        {
+    createTechnicalTable(container, {
             title: "بيارة العكرة",
-
-            columns: [
-
-                {
-                    key: "type",
-                    label: "النوع",
-                    type: "text"
-                },
-
+            columns: [              
                 {
                     key: "count",
                     label: "العدد",
@@ -1037,7 +875,7 @@ function renderRawWaterSumpTechnicalFeatures(
 
                 {
                     key: "volume",
-                    label: "الحجم",
+                    label: "الحجم (م<sup>3</sup>)",
                     type: "number"
                 },
 
@@ -1053,45 +891,22 @@ function renderRawWaterSumpTechnicalFeatures(
         }
     );
 
-    const getAttachments =
-        createTechnicalAttachments(
-            container,
-            "بيارة العكرة",
-            data.attachments
-        );
-
-    container._getAttachments =
-        getAttachments;
-
-    createTechnicalSaveButton(
-        container,
-        "بيارة العكرة"
-    );
+    const getAttachments = createTechnicalAttachments(container, "بيارة العكرة", data.attachments);
+    container._getAttachments = getAttachments;
+    createTechnicalSaveButton(container, "بيارة العكرة");
 }
-
-
 /* =========================================================
    DISTRIBUTION WELL
    ========================================================= */
-
-function renderDistributionWellTechnicalFeatures(
-    container,
-    savedData = null
-) {
-
-    const data =
-        savedData || {
+function renderDistributionWellTechnicalFeatures(container, savedData = null) {
+    const data = savedData || {
             rows: [],
             attachments: []
         };
 
-    createTechnicalTable(
-        container,
-        {
+    createTechnicalTable(container, {
             title: "بئر التوزيع",
-
             columns: [
-
                 {
                     key: "count",
                     label: "العدد",
@@ -1101,7 +916,7 @@ function renderDistributionWellTechnicalFeatures(
 
                 {
                     key: "volume",
-                    label: "الحجم",
+                    label: "الحجم (م<sup>3</sup>)",
                     type: "number"
                 },
 
@@ -1117,53 +932,28 @@ function renderDistributionWellTechnicalFeatures(
         }
     );
 
-    const getAttachments =
-        createTechnicalAttachments(
-            container,
-            "بئر التوزيع",
-            data.attachments
-        );
+    const getAttachments = createTechnicalAttachments(container, "بئر التوزيع", data.attachments);
 
-    container._getAttachments =
-        getAttachments;
-
-    createTechnicalSaveButton(
-        container,
-        "بئر التوزيع"
-    );
+    container._getAttachments = getAttachments;
+    createTechnicalSaveButton(container, "بئر التوزيع");
 }
-
-
 /* =========================================================
    PUMP ROOM GENERIC
    ========================================================= */
-
-function renderPumpRoomTechnicalFeatures(
-    container,
-    savedData = null,
-    componentName = ""
-) {
-
-    const data =
-        savedData || {
+function renderPumpRoomTechnicalFeatures(container, savedData = null, componentName = "") {
+    const data = savedData || {
             pumps: [],
             attachments: []
         };
 
-    createTechnicalTable(
-        container,
-        {
-            title:
-                "الطلمبات والمحركات الكهربائية",
-
+    createTechnicalTable(container, {
+            title: "الطلمبات والمحركات الكهربائية",
             columns: [
-
                 {
                     key: "stage",
                     label: "المرحلة",
                     type: "text"
                 },
-
                 {
                     key: "type",
                     label: "الصنف",
@@ -1217,14 +1007,7 @@ function renderPumpRoomTechnicalFeatures(
                     key: "rpm",
                     label: "عدد اللفات (لفة/دقيقة)",
                     type: "number"
-                },
-
-                {
-                    key: "capacity",
-                    label: "السعة",
-                    type: "number"
-                },
-
+                },                
                 {
                     key: "country",
                     label: "بلد الصنع",
@@ -1237,57 +1020,22 @@ function renderPumpRoomTechnicalFeatures(
         }
     );
 
-    const getAttachments =
-        createTechnicalAttachments(
-            container,
-            componentName,
-            data.attachments
-        );
-
-    container._getAttachments =
-        getAttachments;
-
-    createTechnicalSaveButton(
-        container,
-        componentName
-    );
+    const getAttachments = createTechnicalAttachments(container, componentName, data.attachments);
+    container._getAttachments = getAttachments;
+    createTechnicalSaveButton(container, componentName);
 }
-
-
 /* =========================================================
    RAW WATER PUMP ROOM
    ========================================================= */
-
-function renderRawWaterPumpRoomTechnicalFeatures(
-    container,
-    savedData = null
-) {
-
-    renderPumpRoomTechnicalFeatures(
-        container,
-        savedData,
-        "عنبر طلمبات العكرة"
-    );
+function renderRawWaterPumpRoomTechnicalFeatures(container, savedData = null) {
+    renderPumpRoomTechnicalFeatures(container, savedData, "عنبر طلمبات العكرة");
 }
-
-
 /* =========================================================
    FILTERED WATER PUMP ROOM
-   ========================================================= */
-
-function renderFilteredWaterPumpRoomTechnicalFeatures(
-    container,
-    savedData = null
-) {
-
-    renderPumpRoomTechnicalFeatures(
-        container,
-        savedData,
-        "عنبر طلمبات المرشحة"
-    );
+   ======================================================== */
+function renderFilteredWaterPumpRoomTechnicalFeatures(container, savedData = null) {
+    renderPumpRoomTechnicalFeatures(container, savedData, "عنبر طلمبات المرشحة");
 }
-
-
 /* =========================================================
    RAW + FILTERED
    ========================================================= */
@@ -3993,8 +3741,9 @@ function renderIntakeTechnicalFeatures(
         document.createElement("input");
 
     typeInput.type =
-        "text";
-
+        "select";
+         options: ["شاطئ", "ماسورة ممتدة", "عائم", "مغمور"]
+                   
     typeInput.value =
         data.intakeType || "";
 
@@ -4014,7 +3763,7 @@ function renderIntakeTechnicalFeatures(
         document.createElement("label");
 
     depthLabel.textContent =
-        "عمق المصدر عند نقطة السحب";
+        "(م) عمق المصدر عند نقطة السحب";
 
     const depthInput =
         document.createElement("input");
