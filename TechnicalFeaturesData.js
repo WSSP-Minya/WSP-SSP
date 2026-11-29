@@ -875,7 +875,7 @@ function renderRawWaterSumpTechnicalFeatures(container, savedData = null) {
 
                 {
                     key: "volume",
-                    label: "الحجم (م<sup>3</sup>)",
+                    label: "(3م) الحجم",
                     type: "number"
                 },
 
@@ -2158,11 +2158,6 @@ function renderSludgeTechnicalFeatures(
     );
 }
 
-
-/* =========================================================
-   FILTERS
-   ========================================================= */
-
 /* =========================================================
    FILTERS
    ========================================================= */
@@ -2724,13 +2719,9 @@ function renderCIPTechnicalFeatures(
        الطلمبات
        ===================================================== */
 
-    createTechnicalTable(
-        container,
-        {
+    createTechnicalTable(container, {
             title: "الطلمبات",
-
             columns: [
-
                 {
                     key: "stage",
                     label: "المرحلة",
@@ -2740,7 +2731,8 @@ function renderCIPTechnicalFeatures(
                 {
                     key: "type",
                     label: "الصنف",
-                    type: "text"
+                    type: "select"
+                   
                 },
 
                 {
@@ -3742,7 +3734,7 @@ function renderIntakeTechnicalFeatures(
 
     typeInput.type =
         "select";
-         options: ["شاطئ", "ماسورة ممتدة", "عائم", "مغمور"]
+         options: ["شاطئ", "ماسورة ممتدة", "عائم", "مغمور"];
                    
     typeInput.value =
         data.intakeType || "";
