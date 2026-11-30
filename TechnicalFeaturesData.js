@@ -727,7 +727,7 @@ function renderRawWaterSumpTechnicalFeatures(container, savedData = null) {
 
                 {
                     key: "volume",
-                    label: "(3م) الحجم",
+                    label: "الحجم (م³)",
                     type: "number"
                 },
 
@@ -845,7 +845,7 @@ function renderPumpRoomTechnicalFeatures(container, savedData = null, componentN
 
                 {
                     key: "power",
-                    label: "القدرة",
+                    label: "القدرة (كيلو وات)",
                     type: "number"
                 },
 
@@ -970,7 +970,7 @@ function renderClarifiersTechnicalFeatures(
 
                 {
                     key: "clarifierVolume",
-                    label: "حجم المروق الواحد",
+                    label: "حجم المروق الواحد (م³)",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -978,7 +978,7 @@ function renderClarifiersTechnicalFeatures(
 
                 {
                     key: "surfaceLoading",
-                    label: "الحمل السطحي",
+                    label: "الحمل السطحى (م³/م²/يوم)",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -1032,7 +1032,7 @@ function renderClarifiersTechnicalFeatures(
 
                 {
                     key: "power",
-                    label: "القدرة",
+                    label: "القدرة (كيلو وات)",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -1098,7 +1098,7 @@ function renderClarifiersTechnicalFeatures(
 
                 {
                     key: "power",
-                    label: "القدرة",
+                    label: "القدرة (كيلو وات)",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -1148,7 +1148,7 @@ function renderClarifiersTechnicalFeatures(
 
                 {
                     key: "power",
-                    label: "القدرة",
+                    label: "القدرة (كيلو وات)",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -1253,7 +1253,7 @@ function renderSedimentationBasinsTechnicalFeatures(
 
                 {
                     key: "basinVolume",
-                    label: "حجم حوض الترسيب الواحد",
+                    label: "حجم حوض الترسيب الواحد (م³)",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -1261,7 +1261,7 @@ function renderSedimentationBasinsTechnicalFeatures(
 
                 {
                     key: "surfaceLoading",
-                    label: "الحمل السطحي",
+                    label: "الحمل السطحى (م³/م²/يوم)",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -1299,7 +1299,7 @@ function renderSedimentationBasinsTechnicalFeatures(
 
                 {
                     key: "power",
-                    label: "القدرة",
+                    label: "القدرة (كيلو وات)",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -1381,7 +1381,7 @@ function renderChlorineLeakTechnicalFeatures(
                 {
                     key: "sodaTankOrDisposalWell",
                     label:
-                        "حجم خزان الصودا / حجم بئر الإعدام",
+                        "حجم خزان الصودا / حجم بئر الإعدام (م³)",
                     type: "text"
                 },
 
@@ -1428,7 +1428,8 @@ function renderChlorineLeakTechnicalFeatures(
                     key: "alarmLeakageOperation",
                     label:
                         "طريقة عمل منظومة الإنذار والتسريب",
-                    type: "text"
+                    type: "select",
+                    options: ["اتوماتيك", "يدوى"]
                 }
             ],
 
@@ -1455,7 +1456,8 @@ function renderChlorineLeakTechnicalFeatures(
                 {
                     key: "type",
                     label: "الصنف",
-                    type: "text"
+                    type: "select",
+                    options: ["طلمبات","محركات كهربائية"]
                 },
 
                 {
@@ -1487,7 +1489,7 @@ function renderChlorineLeakTechnicalFeatures(
 
                 {
                     key: "power",
-                    label: "القدرة",
+                    label: "القدرة (كيلو وات)",
                     type: "number"
                 },
 
@@ -1502,13 +1504,7 @@ function renderChlorineLeakTechnicalFeatures(
                     label: "عدد اللفات (لفة/دقيقة)",
                     type: "number"
                 },
-
-                {
-                    key: "capacity",
-                    label: "السعة",
-                    type: "number"
-                },
-
+                
                 {
                     key: "country",
                     label: "بلد الصنع",
@@ -1612,7 +1608,7 @@ function renderChlorineRoomTechnicalFeatures(
 
                 {
                     key: "capacity",
-                    label: "السعة",
+                    label: "السعة (كجم)",
                     type: "number"
                 },
 
@@ -1690,7 +1686,7 @@ function renderChlorineRoomTechnicalFeatures(
 
                 {
                     key: "power",
-                    label: "القدرة",
+                    label: "القدرة (كيلو وات)",
                     type: "number"
                 },
 
@@ -1705,13 +1701,7 @@ function renderChlorineRoomTechnicalFeatures(
                     label: "عدد اللفات (لفة/دقيقة)",
                     type: "number"
                 },
-
-                {
-                    key: "capacity",
-                    label: "السعة",
-                    type: "number"
-                },
-
+                
                 {
                     key: "country",
                     label: "بلد الصنع",
@@ -1734,7 +1724,7 @@ function renderChlorineRoomTechnicalFeatures(
 
                 {
                     key: "capacity",
-                    label: "السعة",
+                    label: "السعة (طن)",
                     type: "number"
                 },
 
@@ -1850,7 +1840,6 @@ function renderSludgeTechnicalFeatures(
                     type: "select",
                     options: [
                         "لايوجد معالجة",
-                        "التكثيف",
                         "التجفيف الطبيعى",
                         "التجفيف الميكانيكى"
                     ]
@@ -1894,7 +1883,7 @@ function renderSludgeTechnicalFeatures(
 
                 {
                     key: "wellVolume",
-                    label: "حجم بئر الروبة",
+                    label: "حجم بئر الروبة (م³)",
                     type: "number"
                 },
 
@@ -1921,7 +1910,8 @@ function renderSludgeTechnicalFeatures(
                 {
                     key: "type",
                     label: "الصنف",
-                    type: "text"
+                    type: "select",
+                   options: ["طلمبات", "محركات كهربائية"]
                 },
 
                 {
@@ -1953,7 +1943,7 @@ function renderSludgeTechnicalFeatures(
 
                 {
                     key: "power",
-                    label: "القدرة",
+                    label: "القدرة (كيلو وات)",
                     type: "number"
                 },
 
@@ -1968,13 +1958,7 @@ function renderSludgeTechnicalFeatures(
                     label: "عدد اللفات (لفة/دقيقة)",
                     type: "number"
                 },
-
-                {
-                    key: "capacity",
-                    label: "السعة",
-                    type: "number"
-                },
-
+                
                 {
                     key: "country",
                     label: "بلد الصنع",
@@ -2077,13 +2061,13 @@ function renderFiltersTechnicalFeatures(
 
                     {
                         key: "filterVolume",
-                        label: "حجم المرشح الواحد",
+                        label: "حجم المرشح الواحد الحمل السطحى (م³)",
                         type: "number"
                     },
 
                     {
                         key: "filterFlow",
-                        label: "تصرف المرشح",
+                        label: "تصرف المرشح الحمل السطحى (م³/ساعة)",
                         type: "number"
                     },
 
@@ -2120,13 +2104,13 @@ function renderFiltersTechnicalFeatures(
 
                     {
                         key: "gravelDiameter",
-                        label: "قطر الوسط الزلطى",
+                        label: "قطر الوسط الزلطى (مم)",
                         type: "number"
                     },
 
                     {
                         key: "gravelDepth",
-                        label: "العمق",
+                        label: "العمق (سم)",
                         type: "number"
                     },
 
@@ -2146,13 +2130,13 @@ function renderFiltersTechnicalFeatures(
                     {
                         key: "sandDiameterGradient",
                         label:
-                            "القطر / التدرج الوسط الرملى",
+                            "القطر / التدرج الوسط الرملى (مم)",
                         type: "text"
                     },
 
                     {
                         key: "sandDepth",
-                        label: "العمق",
+                        label: "العمق (سم)",
                         type: "number"
                     },
 
@@ -2198,7 +2182,8 @@ function renderFiltersTechnicalFeatures(
                 {
                     key: "type",
                     label: "الصنف",
-                    type: "text"
+                    type: "select",
+                   options: ["طلمبات", "محركات كهربائية"]
                 },
 
                 {
@@ -2230,7 +2215,7 @@ function renderFiltersTechnicalFeatures(
 
                 {
                     key: "power",
-                    label: "القدرة",
+                    label: "القدرة (كيلو وات)",
                     type: "number"
                 },
 
@@ -2247,12 +2232,6 @@ function renderFiltersTechnicalFeatures(
                 },
 
                 {
-                    key: "capacity",
-                    label: "السعة",
-                    type: "number"
-                },
-
-                {
                     key: "country",
                     label: "بلد الصنع",
                     type: "text"
@@ -2263,8 +2242,6 @@ function renderFiltersTechnicalFeatures(
             addRow: true
         }
     );
-
-
     /* =====================================================
        Modules
        يظهر فقط في الترشيح الفائق
@@ -2388,7 +2365,8 @@ function renderCEBTechnicalFeatures(
                 {
                     key: "type",
                     label: "الصنف",
-                    type: "text"
+                    type: "select",
+                   options: ["طلمبات", "محركات كهربائية"]
                 },
 
                 {
@@ -2425,7 +2403,7 @@ function renderCEBTechnicalFeatures(
 
                 {
                     key: "power",
-                    label: "القدرة",
+                    label: "القدرة (كيلو وات)",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -2442,14 +2420,6 @@ function renderCEBTechnicalFeatures(
                 {
                     key: "rpm",
                     label: "عدد اللفات (لفة/دقيقة)",
-                    type: "number",
-                    min: 0,
-                    step: "any"
-                },
-
-                {
-                    key: "capacity",
-                    label: "السعة",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -2916,7 +2886,7 @@ function renderTanksTechnicalFeatures(
 
                 {
                     key: "storageCapacity",
-                    label: "السعة التخزينية",
+                    label: "السعة التخزينية (م³)",
                     type: "number"
                 },
 
@@ -3105,7 +3075,7 @@ function renderGeneratorRoomTechnicalFeatures(
 
                 {
                     key: "power",
-                    label: "القدرة",
+                    label: "القدرة (كيلو وات)",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -3113,7 +3083,7 @@ function renderGeneratorRoomTechnicalFeatures(
 
                 {
                     key: "rpm",
-                    label: "اللفات",
+                    label: "اللفات (لفة/دقيقة)",
                     type: "number",
                     min: 0,
                     step: "1"
@@ -3121,7 +3091,7 @@ function renderGeneratorRoomTechnicalFeatures(
 
                 {
                     key: "fuelReserve",
-                    label: "احتياطي الوقود",
+                    label: "احتياطي الوقود (لتر)",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -3206,7 +3176,7 @@ function renderTransformerRoomTechnicalFeatures(
 
                 {
                     key: "power",
-                    label: "القدرة",
+                    label: "القدرة (كيلو وات)",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -3272,7 +3242,8 @@ function renderAlumTechnicalFeatures(
                 {
                     key: "user",
                     label: "المستخدم",
-                    type: "text"
+                    type: "select",
+                   options: ["صلبة","سائلة"]
                 },
 
                 {
@@ -3285,7 +3256,7 @@ function renderAlumTechnicalFeatures(
 
                 {
                     key: "tankCapacity",
-                    label: "سعة التانك",
+                    label: "سعة التانك (م³)",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -3299,7 +3270,7 @@ function renderAlumTechnicalFeatures(
 
                 {
                     key: "preparationTankCapacity",
-                    label: "سعة حوض التحضير",
+                    label: "سعة حوض التحضير (م³)",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -3367,7 +3338,7 @@ function renderAlumTechnicalFeatures(
 
                 {
                     key: "speed",
-                    label: "السرعة",
+                    label: "السرعة (لفة/دقيقة)",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -3417,7 +3388,7 @@ function renderAlumTechnicalFeatures(
 
                 {
                     key: "designFlow",
-                    label: "التصرف التصميمي",
+                    label: "التصرف التصميمى (لتر/ساعة)",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -3443,7 +3414,7 @@ function renderAlumTechnicalFeatures(
 
                 {
                     key: "speed",
-                    label: "السرعة",
+                    label: "السرعة (لفة/دقيقة)",
                     type: "number",
                     min: 0,
                     step: "any"
@@ -3451,7 +3422,7 @@ function renderAlumTechnicalFeatures(
 
                 {
                     key: "head",
-                    label: "الرفع",
+                    label: "الرفع (م)",
                     type: "number",
                     min: 0,
                     step: "any"
