@@ -3587,7 +3587,7 @@ function renderIntakeTechnicalFeatures(
      const defaultOption = document.createElement("option");
       
       defaultOption.value = "";
-      defaultOption.textContent = "اختر نوع المأخذ";
+      defaultOption.textContent = "ٍSelect";
       
       typeInput.appendChild(defaultOption);
       
