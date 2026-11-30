@@ -3614,26 +3614,14 @@ function renderIntakeTechnicalFeatures(
     depthField.className =
         "technical-field";
 
-    const depthLabel =
-        document.createElement("label");
-
-    depthLabel.textContent =
-        "(م) عمق المصدر عند نقطة السحب";
-
-    const depthInput =
-        document.createElement("input");
-
-    depthInput.type =
-        "number";
-
-    depthInput.min =
-        "0";
-
-    depthInput.step =
-        "any";
-
-    depthInput.value =
-        data.sourceDepth || "";
+    const depthLabel = document.createElement("label");
+    depthLabel.textContent = "عمق المصدر عند نقطة السحب (م)";
+    const depthInput = document.createElement("input");
+   
+    depthInput.type = "number";
+    depthInput.min = "0";
+    depthInput.step = "any";
+    depthInput.value = data.sourceDepth || "";
 
     depthField.appendChild(depthLabel);
     depthField.appendChild(depthInput);
@@ -4098,35 +4086,19 @@ function saveTechnicalComponent(
 
     if (component === "المأخذ") {
 
-        const fields =
-            card.querySelectorAll(
-                ".technical-form-grid .technical-field input"
-            );
-
+        const fields = card.querySelectorAll(".technical-form-grid .technical-field input");
         const protections = {};
+        card.querySelectorAll(".technical-checkbox input").forEach(checkbox => {
 
-        card
-            .querySelectorAll(
-                ".technical-checkbox input"
-            )
-            .forEach(checkbox => {
-
-                const key =
-                    checkbox.dataset.key;
-
+                const key = checkbox.dataset.key;
                 if (!key) {
                     return;
                 }
-
-                protections[key] =
-                    checkbox.checked;
+                protections[key] = checkbox.checked;
             });
 
 
-        technicalFeaturesData[
-            canonicalComponent
-        ] = {
-
+        technicalFeaturesData[canonicalComponent] = {
             intakeType:
                 fields[0]
                     ? fields[0].value.trim()
@@ -4158,54 +4130,27 @@ function saveTechnicalComponent(
                 component
             ];
         }
-
-
         persistTechnicalFeatures();
-
-        alert(
-            "تم حفظ بيانات المأخذ."
-        );
-
+        alert("تم حفظ بيانات المأخذ.");
         return;
     }
-
-
     /* =====================================================
        بيارة العكرة
        ===================================================== */
 
     if (component === "بيارة العكرة") {
-
-        technicalFeaturesData[
-            canonicalComponent
-        ] = {
-
-            rows:
-                collectTechnicalTableData(
-                    card,
-                    0
-                ),
-
-            attachments:
-                card._getAttachments
-                    ? card._getAttachments()
-                    : []
+        technicalFeaturesData[canonicalComponent] = {
+            rows:collectTechnicalTableData(card, 0),
+            attachments:card._getAttachments ? card._getAttachments(): []
         };
 
         persistTechnicalFeatures();
-
-        alert(
-            "تم حفظ بيانات بيارة العكرة."
-        );
-
+        alert("تم حفظ بيانات بيارة العكرة.");
         return;
     }
-
-
     /* =====================================================
        بئر التوزيع
        ===================================================== */
-
     if (component === "بئر التوزيع") {
 
         technicalFeaturesData[
