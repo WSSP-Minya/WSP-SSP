@@ -3569,32 +3569,43 @@ function renderIntakeTechnicalFeatures(
         "technical-form-grid";
 
 
-    const typeField =
-        document.createElement("div");
-
-    typeField.className =
-        "technical-field";
-
-    const typeLabel =
-        document.createElement("label");
-
-    typeLabel.textContent =
-        "نوع المأخذ";
-
-    const typeInput =
-        document.createElement("input");
-
-    typeInput.type =
-        "select";
-         options: ["شاطئ", "ماسورة ممتدة", "عائم", "مغمور"];
-                   
-    typeInput.value =
-        data.intakeType || "";
-
-    typeField.appendChild(typeLabel);
-    typeField.appendChild(typeInput);
-
-    formGrid.appendChild(typeField);
+    const typeField = document.createElement("div");
+      typeField.className = "technical-field";
+      
+    const typeLabel = document.createElement("label");
+       typeLabel.textContent = "نوع المأخذ";
+      
+    const typeInput = document.createElement("select");
+      
+    const intakeOptions = [
+          "شاطئ",
+          "ماسورة ممتدة",
+          "عائم",
+          "مغمور"
+      ];
+      
+     const defaultOption = document.createElement("option");
+      
+      defaultOption.value = "";
+      defaultOption.textContent = "اختر نوع المأخذ";
+      
+      typeInput.appendChild(defaultOption);
+      
+      intakeOptions.forEach(option => {
+      
+          const optionElement = document.createElement("option");
+      
+          optionElement.value = option;
+          optionElement.textContent = option;
+          typeInput.appendChild(optionElement);
+      });
+      
+      typeInput.value = data.intakeType || "";
+      
+      typeField.appendChild(typeLabel);
+      typeField.appendChild(typeInput);
+      
+      formGrid.appendChild(typeField);
 
 
     const depthField =
