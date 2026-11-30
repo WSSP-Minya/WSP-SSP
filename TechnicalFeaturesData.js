@@ -768,7 +768,7 @@ function renderDistributionWellTechnicalFeatures(container, savedData = null) {
 
                 {
                     key: "volume",
-                    label: "الحجم (م<sup>3</sup>)",
+                    label: "الحجم (م³)",
                     type: "number"
                 },
 
@@ -3810,7 +3810,6 @@ function renderIntakeTechnicalFeatures(
 
         addSuctionPipeRow(tbody);
     }
-
 
     /*
      * زر إضافة صف لمواسير السحب.
