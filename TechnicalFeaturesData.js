@@ -537,11 +537,16 @@ function renderIntakeTechnicalFeatures(container, savedData = null) {
 
    if (pipes.length > 0) {
     pipes.forEach(pipe => addSuctionPipeRow(tbody, pipe));
-   }
-   
-   tableWrapper.appendChild(table);
-   tableSection.appendChild(tableWrapper);
-   container.appendChild(tableSection);
+} else {
+    addSuctionPipeRow(tbody);
+}
+
+
+addActions.appendChild(addButton);
+tableWrapper.appendChild(table);
+tableSection.appendChild(tableWrapper);
+tableSection.appendChild(addActions);
+container.appendChild(tableSection);
 
     const getAttachments = createTechnicalAttachments(container, "المأخذ", data.attachments);
     container._getAttachments = getAttachments;
