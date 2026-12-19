@@ -922,7 +922,254 @@ function renderFiltersTechnicalFeatures(container, savedData = null) {
     createTechnicalSaveButton(container, "المرشحات");
 }
 
+/* CHLORINE ROOM */
+function renderChlorineRoomTechnicalFeatures(container, savedData = null) {
+    const data = savedData || {chlorinePumps: [], boosters: [], cylinderStore: [], attachments: []};
 
+    createTechnicalTable(container, {
+        title: "بيانات عنبر الكلور",
+        columns: [
+            {key: "stage", label: "المرحلة", type: "text"},
+            {key: "type", label: "النوع", type: "text"},
+            {key: "count", label: "العدد", type: "number", step: "1"},
+            {key: "basic", label: "الأساسي", type: "number", step: "1"},
+            {key: "spare", label: "الاحتياطي", type: "number", step: "1"},
+            {key: "brand", label: "الماركة", type: "text"},
+            {key: "capacity", label: "السعة (كجم)", type: "number"},
+            {key: "injectionPoint", label: "مكان الحقن", type: "text"},
+            {key: "injectionLines", label: "عدد خطوط الحقن", type: "number", step: "1"},
+            {key: "operation", label: "طريقة التشغيل", type: "text"}
+        ],
+        data: data.chlorinePumps,
+        addRow: true
+    });
+
+    createTechnicalTable(container, {
+        title: "البوسترات",
+        columns: [
+            {key: "stage", label: "المرحلة", type: "text"},
+            {key: "type", label: "الصنف", type: "text"},
+            {key: "count", label: "العدد", type: "number", step: "1"},
+            {key: "basic", label: "أساسي", type: "number", step: "1"},
+            {key: "spare", label: "احتياطي", type: "number", step: "1"},
+            {key: "designFlow", label: "التصرف التصميمي (ل/ث)", type: "number"},
+            {key: "power", label: "القدرة (كيلو وات)", type: "number"},
+            {key: "head", label: "الرفع (م)", type: "number"},
+            {key: "rpm", label: "عدد اللفات (لفة/دقيقة)", type: "number"},
+            {key: "country", label: "بلد الصنع", type: "text"}
+        ],
+        data: data.boosters,
+        addRow: true
+    });
+
+    createTechnicalTable(container, {
+        title: "مخزن اسطوانات الكلور",
+        columns: [
+            {key: "capacity", label: "السعة (طن)", type: "number"},
+            {key: "basic", label: "الأساسي", type: "number", step: "1"},
+            {key: "spare", label: "الاحتياطي", type: "number", step: "1"},
+            {key: "coverageDays", label: "مقدار التغطية لأيام التشغيل", type: "number"},
+            {key: "ventilation", label: "التهوية", type: "checkbox"},
+            {key: "scale", label: "الميزان", type: "checkbox"},
+            {key: "pressureGauge", label: "قياس ضغط الاسطوانات", type: "checkbox"},
+            {key: "evaporators", label: "المبخرات", type: "checkbox"},
+            {key: "autoChanger", label: "جهاز تحويل اتوماتيك", type: "checkbox"},
+            {key: "lines", label: "عدد الخطوط", type: "number", step: "1"}
+        ],
+        data: data.cylinderStore,
+        addRow: true
+    });
+
+    const getAttachments = createTechnicalAttachments(container, "عنبر الكلور", data.attachments);
+    container._getAttachments = getAttachments;
+    createTechnicalSaveButton(container, "عنبر الكلور");
+}
+
+/* CHLORINE LEAK SYSTEM */
+function renderChlorineLeakTechnicalFeatures(container, savedData = null) {
+    const data = savedData || {system: [], pumps: [], attachments: []};
+
+    createTechnicalTable(container, {
+        title: "منظومة التعامل مع تسريب الكلور",
+        columns: [
+            {key: "systemType", label: "نوع المنظومة", type: "select", options: ["برج التعادل", "بئر الإعدام", "كبسولة"]},
+            {key: "sodaTankOrDisposalWell", label: "حجم خزان الصودا / حجم بئر الإعدام (م³)", type: "text"},
+            {key: "sodaConcentration", label: "تركيز الصودا", type: "text"},
+            {key: "tankWellCapsuleCondition", label: "حالة خزان الصودا / بئر الإعدام / كبسولة الإعدام", type: "text"},
+            {key: "sensorCount", label: "عدد الحساسات", type: "number", step: "1"},
+            {key: "sensorCondition", label: "حالة الحساسات", type: "text"},
+            {key: "oxygenDeviceCount", label: "عدد أجهزة الأكسجين", type: "number", step: "1"},
+            {key: "oxygenDeviceCondition", label: "حالة أجهزة الأكسجين", type: "text"},
+            {key: "alarmLeakageOperation", label: "طريقة عمل منظومة الإنذار والتسريب", type: "select", options: ["اتوماتيك", "يدوى"]}
+        ],
+        data: data.system,
+        addRow: true
+    });
+
+    createTechnicalTable(container, {
+        title: "الطلمبات والمحركات الكهربائية",
+        columns: [
+            {key: "stage", label: "المرحلة", type: "text"},
+            {key: "type", label: "الصنف", type: "select", options: ["طلمبات", "محركات كهربائية"]},
+            {key: "count", label: "العدد", type: "number", step: "1"},
+            {key: "basic", label: "أساسى", type: "number", step: "1"},
+            {key: "spare", label: "احتياطي", type: "number", step: "1"},
+            {key: "designFlow", label: "التصرف التصميمي (ل/ث)", type: "number"},
+            {key: "power", label: "القدرة (كيلو وات)", type: "number"},
+            {key: "head", label: "الرفع (م)", type: "number"},
+            {key: "rpm", label: "عدد اللفات (لفة/دقيقة)", type: "number"},
+            {key: "country", label: "بلد الصنع", type: "text"},
+            {key: "condition", label: "الحالة", type: "text"}
+        ],
+        data: data.pumps,
+        addRow: true
+    });
+
+    const getAttachments = createTechnicalAttachments(container, "منظومة التعامل مع تسريب الكلور", data.attachments);
+    container._getAttachments = getAttachments;
+    createTechnicalSaveButton(container, "منظومة التعامل مع تسريب الكلور");
+}
+
+/* ALUM */
+function renderAlumTechnicalFeatures(container, savedData = null) {
+    const data = savedData || {alum: [], mixers: [], pumps: [], injectionLines: [], attachments: []};
+
+    createTechnicalTable(container, {
+        title: "بيانات الشبة",
+        columns: [
+            {key: "user", label: "المستخدم", type: "select", options: ["صلبة", "سائلة"]},
+            {key: "count", label: "العدد", type: "number", min: 0, step: "1"},
+            {key: "tankCapacity", label: "سعة التانك (م³)", type: "number", min: 0, step: "any"},
+            {key: "type", label: "النوع", type: "text"},
+            {key: "preparationTankCapacity", label: "سعة حوض التحضير (م³)", type: "number", min: 0, step: "any"},
+            {key: "condition", label: "الحالة", type: "text"},
+            {key: "mixing", label: "التقليب", type: "text"}
+        ],
+        data: data.alum,
+        addRow: true
+    });
+
+    createTechnicalTable(container, {
+        title: "قلابات الشبة",
+        columns: [
+            {key: "stage", label: "المرحلة", type: "text"},
+            {key: "basic", label: "أساسي", type: "number", min: 0, step: "1"},
+            {key: "spare", label: "احتياطي", type: "number", min: 0, step: "1"},
+            {key: "type", label: "النوع", type: "text"},
+            {key: "country", label: "بلد المنشأ", type: "text"},
+            {key: "speed", label: "السرعة (لفة/دقيقة)", type: "number", min: 0, step: "any"}
+        ],
+        data: data.mixers,
+        addRow: true
+    });
+
+    createTechnicalTable(container, {
+        title: "طلمبات الشبة",
+        columns: [
+            {key: "stage", label: "المرحلة", type: "text"},
+            {key: "basic", label: "أساسي", type: "number", min: 0, step: "1"},
+            {key: "spare", label: "احتياطي", type: "number", min: 0, step: "1"},
+            {key: "type", label: "النوع", type: "text"},
+            {key: "designFlow", label: "التصرف التصميمى (لتر/ساعة)", type: "number", min: 0, step: "any"},
+            {key: "country", label: "بلد المنشأ", type: "text"},
+            {key: "calibration", label: "المعايرة", type: "text"},
+            {key: "injectionPoint", label: "نقطة الحقن", type: "text"},
+            {key: "speed", label: "السرعة (لفة/دقيقة)", type: "number", min: 0, step: "any"},
+            {key: "head", label: "الرفع (م)", type: "number", min: 0, step: "any"}
+        ],
+        data: data.pumps,
+        addRow: true
+    });
+
+    createTechnicalTable(container, {
+        title: "خطوط الحقن",
+        columns: [
+            {key: "count", label: "العدد", type: "number", min: 0, step: "1"},
+            {key: "basic", label: "الأساسي", type: "number", min: 0, step: "1"},
+            {key: "spare", label: "الاحتياطي", type: "number", min: 0, step: "1"}
+        ],
+        data: data.injectionLines,
+        addRow: true
+    });
+
+    const getAttachments = createTechnicalAttachments(container, "الشبة", data.attachments);
+    container._getAttachments = getAttachments;
+    createTechnicalSaveButton(container, "الشبة");
+}
+/* =========================================================
+   FLOW METERS
+   ========================================================= */
+function renderFlowMetersTechnicalFeatures(container, savedData = null) {
+    const data = savedData || { rows: [], attachments: [] };
+
+    createTechnicalTable(container, {
+        title: "أجهزة القياس والتصرف",
+        columns: [
+            { key: "count", label: "العدد", type: "number", step: "1" },
+            { key: "type", label: "النوع", type: "text" },
+            { key: "measurementType", label: "لحظى / تراكمى", type: "text" },
+            { key: "model", label: "الموديل", type: "text" },
+            { key: "country", label: "بلد الصنع", type: "text" },
+            { key: "condition", label: "الحالة", type: "text" }
+        ],
+        data: data.rows,
+        addRow: true
+    });
+
+    container._getAttachments = createTechnicalAttachments(container, "أجهزة القياس والتصرف", data.attachments);
+    createTechnicalSaveButton(container, "أجهزة القياس والتصرف");
+}
+/* =========================================================
+   GENERATOR ROOM
+   ========================================================= */
+function renderGeneratorRoomTechnicalFeatures(container, savedData = null) {
+    const data = savedData || {
+        rows: [{ equipment: "المولد الكهربائى", count: "", power: "", rpm: "", fuelReserve: "", status: "" }],
+        attachments: []
+    };
+
+    createTechnicalTable(container, {
+        title: "بيانات المولد الكهربائى",
+        columns: [
+            { key: "equipment", label: "المعدة", type: "static", defaultValue: "المولد الكهربائى" },
+            { key: "count", label: "العدد", type: "number", min: 0, step: "1" },
+            { key: "power", label: "القدرة (كيلو وات)", type: "number", min: 0, step: "any" },
+            { key: "rpm", label: "اللفات (لفة/دقيقة)", type: "number", min: 0, step: "1" },
+            { key: "fuelReserve", label: "احتياطي الوقود (لتر)", type: "number", min: 0, step: "any" },
+            { key: "status", label: "الحالة", type: "text" }
+        ],
+        data: data.rows,
+        addRow: true
+    });
+
+    container._getAttachments = createTechnicalAttachments(container, "عنبر المولد الكهربائى", data.attachments);
+    createTechnicalSaveButton(container, "عنبر المولد الكهربائى");
+}
+
+/* =========================================================
+   TRANSFORMER ROOM
+   ========================================================= */
+function renderTransformerRoomTechnicalFeatures(container, savedData = null) {
+    const data = savedData || {
+        rows: [{ equipment: "المحول الكهربائى", count: "", power: "", status: "" }],
+        attachments: []
+    };
+
+    createTechnicalTable(container, {
+        title: "بيانات المحول الكهربائى",
+        columns: [
+            { key: "equipment", label: "المعدة", type: "static", defaultValue: "المحول الكهربائى" },
+            { key: "count", label: "العدد", type: "number", min: 0, step: "1" },
+            { key: "power", label: "القدرة (كيلو وات)", type: "number", min: 0, step: "any" },
+            { key: "status", label: "الحالة", type: "text" }
+        ],
+        data: data.rows,
+        addRow: true
+    });
+
+    container._getAttachments = createTechnicalAttachments(container, "عنبر المحول الكهربائى", data.attachments);
+    createTechnicalSaveButton(container, "عنبر المحول الكهربائى");
+}
 /* SAVE TECHNICAL COMPONENT */
 function saveTechnicalComponent(component) {
     const card = document.querySelector(`.technical-component-card[data-component="${component}"]`);
