@@ -535,29 +535,13 @@ function renderIntakeTechnicalFeatures(container, savedData = null) {
     const tbody = table.querySelector("tbody");
     const pipes = Array.isArray(data.suctionPipes) ? data.suctionPipes : [];
 
-    if (pipes.length > 0) {
-        pipes.forEach(pipe => addSuctionPipeRow(tbody, pipe));
-    } else {
-        addSuctionPipeRow(tbody);
-    }
-    /* زر إضافة صف لمواسير السحب. */
-    const addActions = document.createElement("div");
-    addActions.className = "technical-add-row-actions";
-
-    const addButton = document.createElement("button");
-    addButton.type = "button";
-    addButton.className = "technical-add-row-button";
-    addButton.textContent = "+ إضافة صف";
-
-    addButton.addEventListener("click", function () {
-        addSuctionPipeRow(tbody);
-    });
-
-    addActions.appendChild(addButton);
-    tableWrapper.appendChild(table);
-    tableSection.appendChild(tableWrapper);
-    tableSection.appendChild(addActions);
-    container.appendChild(tableSection);
+   if (pipes.length > 0) {
+    pipes.forEach(pipe => addSuctionPipeRow(tbody, pipe));
+   }
+   
+   tableWrapper.appendChild(table);
+   tableSection.appendChild(tableWrapper);
+   container.appendChild(tableSection);
 
     const getAttachments = createTechnicalAttachments(container, "المأخذ", data.attachments);
     container._getAttachments = getAttachments;
@@ -726,7 +710,7 @@ function renderDistributionWellTechnicalFeatures(container, savedData = null) {
             {key: "disinfection", label: "طريقة التطهير", type: "text"}
         ],
         data: data.rows,
-        addRow: true
+        addRow: false
     });
 
     const getAttachments = createTechnicalAttachments(container, "بئر التوزيع", data.attachments);
@@ -768,7 +752,7 @@ function renderClarifiersTechnicalFeatures(container, savedData = null) {
             {key: "condition", label: "الحالة", type: "text"}
         ],
         data: data.rapidMixers,
-        addRow: true
+        addRow: false
     });
 
     createTechnicalTable(container, {
@@ -783,7 +767,7 @@ function renderClarifiersTechnicalFeatures(container, savedData = null) {
             {key: "condition", label: "الحالة", type: "text"}
         ],
         data: data.slowMixers,
-        addRow: true
+        addRow: false
     });
 
     createTechnicalTable(container, {
@@ -795,7 +779,7 @@ function renderClarifiersTechnicalFeatures(container, savedData = null) {
             {key: "condition", label: "الحالة", type: "text"}
         ],
         data: data.bridges,
-        addRow: true
+        addRow: false
     });
 
     const getAttachments = createTechnicalAttachments(container, "المروقات", data.attachments);
@@ -832,7 +816,7 @@ function renderSedimentationBasinsTechnicalFeatures(container, savedData = null)
             {key: "condition", label: "الحالة", type: "text"}
         ],
         data: data.bridges,
-        addRow: true
+        addRow: false
     });
 
     const getAttachments = createTechnicalAttachments(container, "أحواض الترسيب", data.attachments);
@@ -877,7 +861,7 @@ function renderFiltersTechnicalFeatures(container, savedData = null) {
                 {key: "sandYear", label: "سنة نزول الوسط (تغيير / تزويد)", type: "text"}
             ],
             data: data.media,
-            addRow: true
+            addRow: false
         });
     }
 
@@ -1017,7 +1001,7 @@ function renderCIPTechnicalFeatures(container, savedData = null) {
             { key: "country", label: "بلد الصنع", type: "text" },
             { key: "condition", label: "الحالة", type: "text" }
         ],
-        data: data.heater, addRow: true
+        data: data.heater, addRow: false
     });
 
     container._getAttachments = createTechnicalAttachments(container, "منظومة CIP", data.attachments);
@@ -1085,7 +1069,7 @@ function renderChlorineRoomTechnicalFeatures(container, savedData = null) {
             {key: "country", label: "بلد الصنع", type: "text"}
         ],
         data: data.boosters,
-        addRow: true
+        addRow: false
     });
 
     createTechnicalTable(container, {
@@ -1103,7 +1087,7 @@ function renderChlorineRoomTechnicalFeatures(container, savedData = null) {
             {key: "lines", label: "عدد الخطوط", type: "number", step: "1"}
         ],
         data: data.cylinderStore,
-        addRow: true
+        addRow: false
     });
 
     const getAttachments = createTechnicalAttachments(container, "عنبر الكلور", data.attachments);
@@ -1129,7 +1113,7 @@ function renderChlorineLeakTechnicalFeatures(container, savedData = null) {
             {key: "alarmLeakageOperation", label: "طريقة عمل منظومة الإنذار والتسريب", type: "select", options: ["اتوماتيك", "يدوى"]}
         ],
         data: data.system,
-        addRow: true
+        addRow: false
     });
 
     createTechnicalTable(container, {
@@ -1186,7 +1170,7 @@ function renderAlumTechnicalFeatures(container, savedData = null) {
             {key: "speed", label: "السرعة (لفة/دقيقة)", type: "number", min: 0, step: "any"}
         ],
         data: data.mixers,
-        addRow: true
+        addRow: false
     });
 
     createTechnicalTable(container, {
@@ -1204,7 +1188,7 @@ function renderAlumTechnicalFeatures(container, savedData = null) {
             {key: "head", label: "الرفع (م)", type: "number", min: 0, step: "any"}
         ],
         data: data.pumps,
-        addRow: true
+        addRow: false
     });
 
     createTechnicalTable(container, {
@@ -1215,7 +1199,7 @@ function renderAlumTechnicalFeatures(container, savedData = null) {
             {key: "spare", label: "الاحتياطي", type: "number", min: 0, step: "1"}
         ],
         data: data.injectionLines,
-        addRow: true
+        addRow: false
     });
 
     const getAttachments = createTechnicalAttachments(container, "الشبة", data.attachments);
@@ -1265,7 +1249,7 @@ function renderGeneratorRoomTechnicalFeatures(container, savedData = null) {
             { key: "status", label: "الحالة", type: "text" }
         ],
         data: data.rows,
-        addRow: true
+        addRow: false
     });
 
     container._getAttachments = createTechnicalAttachments(container, "عنبر المولد الكهربائى", data.attachments);
@@ -1290,7 +1274,7 @@ function renderTransformerRoomTechnicalFeatures(container, savedData = null) {
             { key: "status", label: "الحالة", type: "text" }
         ],
         data: data.rows,
-        addRow: true
+        addRow: false
     });
 
     container._getAttachments = createTechnicalAttachments(container, "عنبر المحول الكهربائى", data.attachments);
