@@ -10,130 +10,29 @@ const technicalFeaturesData =
    COMPONENT DEFINITIONS
    ========================================================= */
 const technicalComponentDefinitions = {
-    "المأخذ": {
-        title: "المأخذ",
-        render: renderIntakeTechnicalFeatures
-    },
-
-    "بيارة العكرة": {
-        title: "بيارة العكرة",
-        render: renderRawWaterSumpTechnicalFeatures
-    },
-
-    "بئر التوزيع": {
-        title: "بئر التوزيع",
-        render: renderDistributionWellTechnicalFeatures
-    },
-
-    "عنبر طلمبات العكرة": {
-        title: "عنبر طلمبات العكرة",
-        render: renderRawWaterPumpRoomTechnicalFeatures
-    },
-
-    "عنبر الطلمبات العكرة": {
-        title: "عنبر طلمبات العكرة",
-        render: renderRawWaterPumpRoomTechnicalFeatures
-    },
-
-    "عنبر طلمبات المرشحة": {
-        title: "عنبر طلمبات المرشحة",
-        render: renderFilteredWaterPumpRoomTechnicalFeatures
-    },
-
-    "عنبر الطلمبات المرشحة": {
-        title: "عنبر طلمبات المرشحة",
-        render: renderFilteredWaterPumpRoomTechnicalFeatures
-    },
-
-    "عنبر طلمبات المياه العكرة والمرشحة": {
-        title: "عنبر طلمبات المياه العكرة والمرشحة",
-        render: renderRawAndFilteredPumpRoomTechnicalFeatures
-    },
-
-    "عنبر الطلمبات العكرة والمرشحة": {
-        title: "عنبر طلمبات المياه العكرة والمرشحة",
-        render: renderRawAndFilteredPumpRoomTechnicalFeatures
-    },
-
-    "منظومة الكلور": {
-        title: "منظومة الكلور",
-        render: renderChlorineRoomTechnicalFeatures
-    },
-
-    "عنبر الكلور": {
-        title: "عنبر الكلور",
-        render: renderChlorineRoomTechnicalFeatures
-    },
-
-    "منظومة الشبة": {
-        title: "منظومة الشبة",
-        render: renderAlumTechnicalFeatures
-    },
-
-    "المروقات": {
-        title: "المروقات",
-        render: renderClarifiersTechnicalFeatures
-    },
-
-    "احواض الترسيب": {
-        title: "أحواض الترسيب",
-        render: renderSedimentationBasinsTechnicalFeatures
-    },
-
-    "أحواض الترسيب": {
-        title: "أحواض الترسيب",
-        render: renderSedimentationBasinsTechnicalFeatures
-    },
-
-    "منظومة التعامل مع تسريب الكلور": {
-        title: "منظومة التعامل مع تسريب الكلور",
-        render: renderChlorineLeakTechnicalFeatures
-    },
-
-    "منظومة الروبة": {
-        title: "منظومة الروبة",
-        render: renderSludgeTechnicalFeatures
-    },
-
-    "المرشحات": {
-        title: "المرشحات",
-        render: renderFiltersTechnicalFeatures
-    },
-
-    "منظومة CEB": {
-        title: "منظومة CEB",
-        render: renderCEBTechnicalFeatures
-    },
-
-    "منظومة CIP": {
-        title: "منظومة CIP",
-        render: renderCIPTechnicalFeatures
-    },
-
-    "الخزانات": {
-        title: "الخزانات",
-        render: renderTanksTechnicalFeatures
-    },
-
-    "اجهزة القياس والتصرف": {
-        title: "أجهزة القياس والتصرف",
-        render: renderFlowMetersTechnicalFeatures
-    },
-
-    "أجهزة القياس والتصرف": {
-        title: "أجهزة القياس والتصرف",
-        render: renderFlowMetersTechnicalFeatures
-    },
-
-    "عنبر المحول الكهربائى": {
-        title: "عنبر المحول الكهربائى",
-        render: renderTransformerRoomTechnicalFeatures
-    },
-
-    "عنبر المولد الكهربائى": {
-        title: "عنبر المولد الكهربائى",
-        render: renderGeneratorRoomTechnicalFeatures
-    }
+   "المأخذ": {title: "المأخذ", render: renderIntakeTechnicalFeatures},
+   "بيارة العكرة": {title: "بيارة العكرة", render: renderRawWaterSumpTechnicalFeatures},
+   "بئر التوزيع": {title: "بئر التوزيع", render: renderDistributionWellTechnicalFeatures},
+   "عنبر طلمبات العكرة": {title: "عنبر طلمبات العكرة", render: renderRawWaterPumpRoomTechnicalFeatures},
+   "عنبر الطلمبات العكرة": {title: "عنبر طلمبات العكرة", render: renderRawWaterPumpRoomTechnicalFeatures},
+   "عنبر طلمبات المرشحة": {title: "عنبر طلمبات المرشحة", render: renderFilteredWaterPumpRoomTechnicalFeatures},
+   "عنبر الطلمبات المرشحة": {title: "عنبر طلمبات المرشحة", render: renderFilteredWaterPumpRoomTechnicalFeatures},
+   "عنبر طلمبات المياه العكرة والمرشحة": {title: "عنبر طلمبات المياه العكرة والمرشحة", render: renderRawAndFilteredPumpRoomTechnicalFeatures},
+   "عنبر الطلمبات العكرة والمرشحة": {title: "عنبر طلمبات المياه العكرة والمرشحة", render: renderRawAndFilteredPumpRoomTechnicalFeatures},
+   "منظومة الكلور": {title: "منظومة الكلور", render: renderChlorineRoomTechnicalFeatures},
+   "عنبر الكلور": {title: "عنبر الكلور", render: renderChlorineRoomTechnicalFeatures},
+   "منظومة الشبة": {title: "منظومة الشبة", render: renderAlumTechnicalFeatures},
+   "المروقات": {title: "المروقات", render: renderClarifiersTechnicalFeatures},
+   "احواض الترسيب": {title: "أحواض الترسيب", render: renderSedimentationBasinsTechnicalFeatures},
+   "منظومة التعامل مع تسريب الكلور": {title: "منظومة التعامل مع تسريب الكلور", render: renderChlorineLeakTechnicalFeatures},
+   "منظومة الروبة": {title: "منظومة الروبة", render: renderSludgeTechnicalFeatures},
+   "المرشحات": {title: "المرشحات", render: renderFiltersTechnicalFeatures},
+   "منظومة CEB": {title: "منظومة CEB", render: renderCEBTechnicalFeatures},
+   "منظومة CIP": {title: "منظومة CIP", render: renderCIPTechnicalFeatures},
+   "الخزانات": {title: "الخزانات", render: renderTanksTechnicalFeatures},
+   "اجهزة القياس والتصرف": {title: "أجهزة القياس والتصرف", render: renderFlowMetersTechnicalFeatures},
+   "عنبر المحول الكهربائى": {title: "عنبر المحول الكهربائى", render: renderTransformerRoomTechnicalFeatures},
+   "عنبر المولد الكهربائى": {title: "عنبر المولد الكهربائى", render: renderGeneratorRoomTechnicalFeatures}
 };
 /* =========================================================
    COMPONENT ALIASES
@@ -415,47 +314,25 @@ function isTechnicalRowEmpty(row) {
    COLLECT GENERIC TABLE
    ========================================================= */
 
-function collectTechnicalTableData(
-    card,
-    tableIndex = 0
-) {
-
-    const tables =
-        card.querySelectorAll(
-            ".technical-table"
-        );
-
-    const table =
-        tables[tableIndex];
-
+function collectTechnicalTableData(card, tableIndex = 0) {
+    const tables = card.querySelectorAll(".technical-table");
+    const table = tables[tableIndex];
     if (!table) {
         return [];
     }
-
     const result = [];
-
-    table
-        .querySelectorAll("tbody tr")
+    table.querySelectorAll("tbody tr")
         .forEach(row => {
-
-            /*
-             * تجاهل الصف الفارغ بالكامل.
-             */
+            /** تجاهل الصف الفارغ بالكامل. */
             if (isTechnicalRowEmpty(row)) {
                 return;
             }
 
             const rowData = {};
 
-            row
-                .querySelectorAll(
-                    "input[data-key], select[data-key], textarea[data-key]"
-                )
-                .forEach(input => {
+            row.querySelectorAll("input[data-key], select[data-key], textarea[data-key]").forEach(input => {
 
-                    const key =
-                        input.dataset.key;
-
+                    const key = input.dataset.key;
                     if (!key) {
                         return;
                     }
@@ -464,26 +341,14 @@ function collectTechnicalTableData(
                         input.type === "checkbox"
                     ) {
 
-                        rowData[key] =
-                            input.checked;
+                        rowData[key] = input.checked;
 
                     } else if (
                         input.type === "number"
                     ) {
-
-                        rowData[key] =
-                            input.value === ""
-                                ? ""
-                                : Number(
-                                    input.value
-                                );
-
+                        rowData[key] = input.value === "" ? "" : Number(input.value);
                     } else {
-
-                        rowData[key] =
-                            String(
-                                input.value ?? ""
-                            ).trim();
+                        rowData[key] = String(input.value ?? "").trim();
                     }
                 });
 
