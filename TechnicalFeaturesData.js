@@ -921,7 +921,31 @@ function renderFiltersTechnicalFeatures(container, savedData = null) {
     container._getAttachments = getAttachments;
     createTechnicalSaveButton(container, "المرشحات");
 }
+/* =========================================================
+   TANKS
+   ========================================================= */
+function renderTanksTechnicalFeatures(container, savedData = null) {
+    const data = savedData || { rows: [], attachments: [] };
 
+    createTechnicalTable(container, {
+        title: "الخزانات",
+        columns: [
+            { key: "stage", label: "المرحلة", type: "text" },
+            { key: "type", label: "النوع", type: "select", options: ["الخزان الارضى", "الخزان العلوى", "خزان اسفل المرشحات", "خزان بيارة الطلمبات المرشحة"] },
+            { key: "count", label: "العدد", type: "number", step: "1" },
+            { key: "storageCapacity", label: "السعة التخزينية (م³)", type: "number" },
+            { key: "ventilationPipes", label: "أسلاك تهوية", type: "checkbox" },
+            { key: "ladders", label: "سلالم", type: "checkbox" },
+            { key: "covers", label: "أغطية", type: "checkbox" },
+            { key: "needsRehabilitation", label: "يحتاج إلى تأهيل", type: "text" }
+        ],
+        data: data.rows,
+        addRow: true
+    });
+
+    container._getAttachments = createTechnicalAttachments(container, "الخزانات", data.attachments);
+    createTechnicalSaveButton(container, "الخزانات");
+}
 /* CHLORINE ROOM */
 function renderChlorineRoomTechnicalFeatures(container, savedData = null) {
     const data = savedData || {chlorinePumps: [], boosters: [], cylinderStore: [], attachments: []};
@@ -1169,6 +1193,49 @@ function renderTransformerRoomTechnicalFeatures(container, savedData = null) {
 
     container._getAttachments = createTechnicalAttachments(container, "عنبر المحول الكهربائى", data.attachments);
     createTechnicalSaveButton(container, "عنبر المحول الكهربائى");
+}
+/* =========================================================
+   SLUDGE
+   ========================================================= */
+function renderSludgeTechnicalFeatures(container, savedData = null) {
+    const data = savedData || { sludge: [], pumps: [], attachments: [] };
+
+    createTechnicalTable(container, {
+        title: "الروبة",
+        columns: [
+            { key: "treatmentType", label: "نوع المعالجة", type: "select", options: ["لايوجد معالجة", "التجفيف الطبيعى", "التجفيف الميكانيكى"] },
+            { key: "disposalMethod", label: "طريقة الصرف", type: "select", options: ["صرف مباشر", "غير مباشر بالتخفيف", "لايوجد صرف"] },
+            { key: "sedimentHandling", label: "التعامل مع الرواسب", type: "text" },
+            { key: "dischargeLocation", label: "مكان صرف الروبة والغسيل", type: "text" },
+            { key: "dischargeSchedule", label: "مواعيد الصرف", type: "text" },
+            { key: "wellCount", label: "عدد آبار الروبة", type: "number", step: "1" },
+            { key: "wellVolume", label: "حجم بئر الروبة (م³)", type: "number" },
+            { key: "condition", label: "الحالة", type: "text" }
+        ],
+        data: data.sludge,
+        addRow: false
+    });
+
+    createTechnicalTable(container, {
+        title: "طلمبات ومحركات",
+        columns: [
+            { key: "type", label: "الصنف", type: "select", options: ["طلمبات", "محركات كهربائية"] },
+            { key: "count", label: "العدد", type: "number", step: "1" },
+            { key: "basic", label: "أساسى", type: "number", step: "1" },
+            { key: "spare", label: "احتياطي", type: "number", step: "1" },
+            { key: "designFlow", label: "التصرف التصميمي (ل/ث)", type: "number" },
+            { key: "power", label: "القدرة (كيلو وات)", type: "number" },
+            { key: "head", label: "الرفع (م)", type: "number" },
+            { key: "rpm", label: "عدد اللفات (لفة/دقيقة)", type: "number" },
+            { key: "country", label: "بلد الصنع", type: "text" },
+            { key: "condition", label: "الحالة", type: "text" }
+        ],
+        data: data.pumps,
+        addRow: true
+    });
+
+    container._getAttachments = createTechnicalAttachments(container, "الروبة", data.attachments);
+    createTechnicalSaveButton(container, "الروبة");
 }
 /* SAVE TECHNICAL COMPONENT */
 function saveTechnicalComponent(component) {
