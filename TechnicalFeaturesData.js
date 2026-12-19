@@ -535,18 +535,30 @@ function renderIntakeTechnicalFeatures(container, savedData = null) {
     const tbody = table.querySelector("tbody");
     const pipes = Array.isArray(data.suctionPipes) ? data.suctionPipes : [];
 
-   if (pipes.length > 0) {
-    pipes.forEach(pipe => addSuctionPipeRow(tbody, pipe));
-} else {
-    addSuctionPipeRow(tbody);
-}
-
-
-addActions.appendChild(addButton);
-tableWrapper.appendChild(table);
-tableSection.appendChild(tableWrapper);
-tableSection.appendChild(addActions);
-container.appendChild(tableSection);
+    if (pipes.length > 0) {
+       pipes.forEach(pipe => addSuctionPipeRow(tbody, pipe));
+     } else {
+       addSuctionPipeRow(tbody);
+     }
+   
+      /* زر إضافة صف لمواسير السحب */
+      const addActions = document.createElement("div");
+      addActions.className = "technical-add-row-actions";
+      
+      const addButton = document.createElement("button");
+      addButton.type = "button";
+      addButton.className = "technical-add-row-button";
+      addButton.textContent = "+ إضافة صف";
+      
+      addButton.addEventListener("click", function () {
+          addSuctionPipeRow(tbody);
+      });
+   
+      addActions.appendChild(addButton);
+      tableWrapper.appendChild(table);
+      tableSection.appendChild(tableWrapper);
+      tableSection.appendChild(addActions);
+      container.appendChild(tableSection);
 
     const getAttachments = createTechnicalAttachments(container, "المأخذ", data.attachments);
     container._getAttachments = getAttachments;
