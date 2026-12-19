@@ -707,7 +707,7 @@ function createTechnicalAttachments(
 /* =========================================================
    INTAKE
    ========================================================= */
-function renderIntakeTechnicalFeatures(
+unction renderIntakeTechnicalFeatures(
     container,
     savedData = null
 ) {
