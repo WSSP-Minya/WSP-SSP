@@ -1348,30 +1348,53 @@ function saveTechnicalComponent(component) {
     const canonicalComponent = getCanonicalTechnicalComponent(component);
 
     /* المأخذ */
-    if (component === "المأخذ") {
-        const fields = card.querySelectorAll(".technical-form-grid .technical-field input");
-        const protections = {};
+   
+/* المأخذ */
+if (component === "المأخذ") {
 
-        card.querySelectorAll(".technical-checkbox input").forEach(checkbox => {
-            const key = checkbox.dataset.key;
-            if (!key) return;
-            protections[key] = checkbox.checked;
-        });
+    const fields = card.querySelectorAll(
+        ".technical-form-grid .technical-field input"
+    );
 
-        technicalFeaturesData[canonicalComponent] = {
-            intakeType: fields[0] ? fields[0].value.trim() : "",
-            sourceDepth: fields[1] ? fields[1].value : "",
-            protections: protections,
-            suctionPipes: collectSuctionPipes(card),
-            attachments: card._getAttachments ? card._getAttachments() : []
-        };
+    const protections = {};
 
-        if (canonicalComponent !== component) delete technicalFeaturesData[component];
+    card.querySelectorAll(".technical-checkbox input").forEach(checkbox => {
+        const key = checkbox.dataset.key;
+        if (!key) return;
 
-        persistTechnicalFeatures();
-        alert("تم حفظ بيانات المأخذ.");
-        return;
-    }
+        protections[key] = checkbox.checked;
+    });
+
+    const intakeData = {
+        branch: currentStation.branch || department || "",
+        station: currentStation.name || "",
+
+        intakeType: fields[0]?.value.trim() || "",
+        sourceDepth: fields[1]?.value || "",
+
+        protections: protections,
+
+        suctionPipes: collectSuctionPipes(card),
+
+        attachments: card._getAttachments
+            ? card._getAttachments()
+            : [],
+
+        userEmail: userEmail || "",
+        savedAt: new Date().toISOString()
+    };
+
+    technicalFeaturesData[canonicalComponent] = intakeData;
+
+    // حفظ محلي
+    persistTechnicalFeatures();
+
+    // حفظ في Google Sheets
+    saveIntakeToGoogleSheets(intakeData);
+
+    return;
+}
+
 
     /* بيارة العكرة */
     if (component === "بيارة العكرة") {
@@ -1708,4 +1731,38 @@ function initializeTechnicalFeatures() {
     connectTechnicalWordExport();
     updateTechnicalFeatures();
 }
+
+async function saveIntakeToGoogleSheets(data) {
+
+    if (!pageAuthorized) {
+        alert("غير مصرح بالحفظ.");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(preparingScriptURL, {
+            method: "POST",
+            body: JSON.stringify({
+                action: "saveIntake",
+                data: data
+            })
+        });
+
+        const result = await response.json();
+
+        if (result.status === "success") {
+            alert("تم حفظ بيانات المأخذ بنجاح.");
+        } else {
+            alert(result.message || "فشل حفظ بيانات المأخذ.");
+        }
+
+    } catch (error) {
+
+        console.error("Intake save error:", error);
+
+        alert("تعذر الاتصال بخادم حفظ بيانات المأخذ.");
+    }
+}
+
 
