@@ -450,8 +450,13 @@
                 </select>
             </div>
 
-            <!-- الفترة -->
+             <!--الاصدار-->
+            <div class="form-group">
+                <label for="versionmodal">Version</label>
+                <input type="number" id="versionmodal">
+            </div>
 
+            <!-- الفترة -->
             <div class="form-section">
                 <div class="form-section-title">
                     Duration
@@ -1489,230 +1494,217 @@ function closeModal() {
 /* =========================================================
    MODAL ELEMENTS
 ========================================================= */
-
 const branchSelectModal = document.getElementById("branchmodalselect");
 const stationSelectModal = document.getElementById("stationmodalselect");
 const startPeriodModal = document.getElementById("startperiodmodal");
 const endPeriodModal = document.getElementById("endperiodmodal");
-/* =========================================================
-   MODAL STATIONS
-========================================================= */
+const versionModal = document.getElementById("versionmodal");
+/* MODAL STATIONS */
 let modalStations = [];
-/* =========================================================
-   GET STATIONS
-========================================================= */
-
+/* GET STATIONS */
 function fetchStationsModal(branch) {
-
     if (!branch) return;
     stationSelectModal.innerHTML = '<option value="" disabled selected>Loading Stations...</option>';
-
-      const url = scriptURL + "?action=getStations&branch=" + encodeURIComponent(branch);
-
-    fetch(url)
-        .then(res => res.json())
-        .then(data => {
-            console.log("getStations response:", data);
-            if (data.status === "success") {
-                stationSelectModal.innerHTML = '<option value="" disabled selected>Select Station</option>';
-
-                /*حفظ بيانات المحطات كاملة*/
-                modalStations = data.stations || [];
-                /*إضافة المحطات إلى القائمة*/
-               modalStations.forEach(station => {
-
-                const option =
-                    document.createElement("option");
-
-                option.value = station;
-                option.textContent = station;
-
+    const url = scriptURL + "?action=getStations&branch=" + encodeURIComponent(branch);
+    fetch(url).then(res => res.json()).then(data => {
+        console.log("getStations response:", data);
+        if (data.status === "success") {
+            stationSelectModal.innerHTML = '<option value="" disabled selected>Select Station</option>';
+            modalStations = (data.stations || []).map((name, i) => ({
+                name: name,
+                certifiedDate: data.certifiedDates[i],
+                start: data.fromDates[i],
+                end: data.toDates[i],
+                version: data.version[i]
+            }));
+            modalStations.forEach(station => {
+                const option = document.createElement("option");
+                option.value = station.name;
+                option.textContent = station.name;
                 stationSelectModal.appendChild(option);
-
             });
-
-            } else {
-                modalStations = [];
-                stationSelectModal.innerHTML = '<option value="" disabled selected>Not found</option>';
-            }
-        })
-        .catch(err => {
-            console.error("Error fetching stations:", err);
-
+        } else {
             modalStations = [];
-            stationSelectModal.innerHTML = '<option value="" disabled selected>Connection Error</option>';
-        });
+            stationSelectModal.innerHTML = '<option value="" disabled selected>Not found</option>';
+        }
+    }).catch(err => {
+        console.error("Error fetching stations:", err);
+        modalStations = [];
+        stationSelectModal.innerHTML = '<option value="" disabled selected>Connection Error</option>';
+    });
 }
-
-
-/* =========================================================
-   عند تغيير الفرع
-========================================================= */
-
+/* عند تغيير الفرع */
 branchSelectModal.addEventListener("change", () => {
-
     const selectedBranch = branchSelectModal.value;
-    /*مسح بيانات المحطة السابقة*/
     modalStations = [];
-    stationSelectModal.innerHTML ='<option value="" disabled selected>Select Station</option>';
-
-    /*مسح Start / End*/
+    stationSelectModal.innerHTML = '<option value="" disabled selected>Select Station</option>';
     startPeriodModal.value = "";
     endPeriodModal.value = "";
-
-    /*جلب محطات الفرع*/
+    versionModal.value = "";
     fetchStationsModal(selectedBranch);
 });
-
-
-/* =========================================================
-   عند تغيير المحطة
-========================================================= */
-
+/* عند تغيير المحطة */
 stationSelectModal.addEventListener("change", () => {
-
     const selectedStation = stationSelectModal.value;
-
-    // البحث عن المحطة المختارة بالاسم
-    const station = modalStations.find(s => String(s) === String(selectedStation));
-
+    const station = modalStations.find(s => String(s.name) === String(selectedStation));
     console.log("Selected station:", station);
-
-    // إذا لم توجد المحطة
     if (!station) {
         startPeriodModal.value = "";
         endPeriodModal.value = "";
+        versionModal.value = "";
         return;
     }
-
-    // تعبئة بداية الفترة
     startPeriodModal.value = convertToMonth(station.start);
-
-    // تعبئة نهاية الفترة
     endPeriodModal.value = convertToMonth(station.end);
-
+    const version = Number(station.version) || 0;
+    const expiryDate = new Date(station.certifiedDate);
+    expiryDate.setFullYear(expiryDate.getFullYear() + 2);
+    versionModal.value = station.certifiedDate && !isNaN(expiryDate.getTime()) && new Date() >= expiryDate ? version + 1 : version;
 });
-
-
-/* =========================================================
-   فتح نافذة إضافة محطة
-========================================================= */
-
+/* فتح نافذة إضافة محطة */
 document.getElementById("addstation-button").onclick = function () {
     document.getElementById("stationModal").style.display = "flex";
-
-    /*تصفير الحقول*/
     branchSelectModal.value = "";
-    stationSelectModal.innerHTML = `
-        <option value="" disabled selected>Select Station</option>
-    `;
-
+    stationSelectModal.innerHTML = '<option value="" disabled selected>Select Station</option>';
     startPeriodModal.value = "";
-
     endPeriodModal.value = "";
-
+    versionModal.value = "";
 };
-
-/* =========================================================
-   إغلاق النافذة
-========================================================= */
-
+/* إغلاق النافذة */
 function closeModal() {
-
     document.getElementById("stationModal").style.display = "none";
 }
-/* =========================================================
-   تحويل التاريخ إلى YYYY-MM
-========================================================= */
-
+/* تحويل التاريخ إلى YYYY-MM */
 function convertToMonth(value) {
-
     if (!value) return "";
-    /* إذا كانت القيمة بالفعل YYYY-MM */
-
-    if (/^\d{4}-\d{2}$/.test(String(value))) {
-        return String(value);
-    }
-    /*إذا كانت القيمة تاريخ*/
-
+    if (/^\d{4}-\d{2}$/.test(String(value))) return String(value);
     const date = new Date(value);
-
-
-    if (isNaN(date.getTime())) {
-        return "";
-    }
-
+    if (isNaN(date.getTime())) return "";
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, "0");
     return `${year}-${month}`;
 }
-/*ضبط تاريخ البداية على اول يوم فى الشهر*/
+/* ضبط تاريخ البداية على أول يوم في الشهر */
 function getFirstDayOfMonth(yearMonth) {
     if (!yearMonth) return "";
     const [year, month] = yearMonth.split("-");
     if (!year || !month) return "";
     return `01/${month}/${year}`;
 }
-/*ضبط تاريخ النهاية على اخر يوم فى الشهر*/
+/* ضبط تاريخ النهاية على آخر يوم في الشهر */
 function getLastDayOfMonth(yearMonth) {
     if (!yearMonth) return "";
     const [year, month] = yearMonth.split("-");
     if (!year || !month) return "";
-    
     const lastDay = new Date(year, month, 0).getDate();
     return `${String(lastDay).padStart(2, "0")}/${month}/${year}`;
+}
+/* تحديد فترة الإعداد */
+function submitStation() {
+    const branchSelect = document.getElementById("branchmodalselect");
+    const stationSelect = document.getElementById("stationmodalselect");
+    const fromInput = document.getElementById("startperiodmodal");
+    const toInput = document.getElementById("endperiodmodal");
+    const branch = branchSelect ? branchSelect.value : "";
+    const station = stationSelect ? stationSelect.value : "";
+    const fromDates = fromInput ? fromInput.value : "";
+    const toDates = toInput ? toInput.value : "";
+    const version = versionModal ? versionModal.value : "";
+    if (!branch || !station) {
+        alert("يرجى اختيار الفرع والمحطة!");
+        return;
+    }
+    if (!fromDates && !toDates) {
+        alert("يرجى إدخال قيمة From أو To على الأقل!");
+        return;
+    }
+    const params = new URLSearchParams({
+        action: "savePreparingStation",
+        branch: branch,
+        station: station,
+        from: fromDates,
+        to: toDates,
+        version: version
+    });
+    fetch(scriptURL, { method: "POST", body: params }).then(res => res.json()).then(res => {
+        alert(res.message);
+        loadStations();
+        renderTable();
+        if (res.status === "updated" && typeof clearCertifiedStationAdditionModal === "function") clearStationModal();
+    }).catch(err => {
+        console.error(err);
+        alert("حدث خطأ أثناء الحفظ");
+    });
+}
+/* مسح الفترة الزمنية للإعداد */
+function clearStationPeriod(stationName) {
+    if (!stationName) {
+        alert("لم يتم تحديد المحطة!");
+        return;
+    }
+    const station = stations.find(s => String(s.name || "").trim() === String(stationName).trim());
+    if (!station) {
+        alert("لم يتم العثور على المحطة: " + stationName);
+        return;
+    }
+    if (!confirm("هل أنت متأكد من تاريخ بداية ونهاية إعداد الخطة لمحطة:\n\n" + stationName)) return;
+    const params = new URLSearchParams({
+        action: "savePreparingStation",
+        branch: station.branch,
+        station: station.name,
+        from: "",
+        to: ""
+    });
+    fetch(scriptURL, { method: "POST", body: params }).then(res => res.json()).then(res => {
+        console.log("Clear period response:", res);
+        alert(res.message);
+        if (res.status === "updated") loadStations();
+    }).catch(err => {
+        console.error("Clear period error:", err);
+        alert("حدث خطأ أثناء مسح الفترة الزمنية");
+    });
 }
 
 // تحديد فترة الإعداد
 function submitStation() {
-  // جلب العناصر والقيم من النموذج
-  const branchSelect = document.getElementById("branchmodalselect");
-  const stationSelect = document.getElementById("stationmodalselect");
-  const fromInput = document.getElementById("startperiodmodal"); // حقل From
-  const toInput = document.getElementById("endperiodmodal");     // حقل To
-     
-  const branch = branchSelect ? branchSelect.value : "";
-  const station = stationSelect ? stationSelect.value : "";
-  const fromDates = fromInput ? fromInput.value : "";
-  const toDates = toInput ? toInput.value : "";
-
-  // التحقق من اكتمال الحقول الأساسية (الفرع والمحطة)
-  if (!branch || !station) {
-    alert("يرجى اختيار الفرع والمحطة!");
-    return;
-  }
-
-  // التحقق من إدخال قيم From أو To (حسب رغبتك في الإلزام)
-  if (!fromDates && !toDates) {
-    alert("يرجى إدخال قيمة From أو To على الأقل!");
-    return;
-  }
-
-  // تجهيز البيانات للإرسال إلى السيرفر
-  const params = new URLSearchParams({
-    action: "savePreparingStation",
-    branch: branch,
-    station: station,
-    from: fromDates,
-    to: toDates
-  });
-
-  // إرسال البيانات إلى السيرفر
-  fetch(scriptURL, { method: "POST", body: params })
-    .then(res => res.json())
-    .then(res => {
-      alert(res.message);
-      loadStations();
-      renderTable();
-      if (res.status === "updated" && typeof clearCertifiedStationAdditionModal === "function") {
-        
-        clearStationModal();       
-      }
-    })
-    .catch(err => {
-      console.error(err);
-      alert("حدث خطأ أثناء الحفظ");
+    const branchSelect = document.getElementById("branchmodalselect");
+    const stationSelect = document.getElementById("stationmodalselect");
+    const fromInput = document.getElementById("startperiodmodal");
+    const toInput = document.getElementById("endperiodmodal");
+    const versionInput = document.getElementById("versionmodal");
+    const branch = branchSelect ? branchSelect.value : "";
+    const station = stationSelect ? stationSelect.value : "";
+    const fromDates = fromInput ? fromInput.value : "";
+    const toDates = toInput ? toInput.value : "";
+    const version = versionInput ? versionInput.value : "";
+    if (!branch || !station) {
+        alert("يرجى اختيار الفرع والمحطة!");
+        return;
+    }
+    if (!fromDates && !toDates) {
+        alert("يرجى إدخال قيمة From أو To على الأقل!");
+        return;
+    }
+    const params = new URLSearchParams({
+        action: "savePreparingStation",
+        branch: branch,
+        station: station,
+        from: fromDates,
+        to: toDates,
+        version: version
     });
+    fetch(scriptURL, { method: "POST", body: params })
+        .then(res => res.json())
+        .then(res => {
+            alert(res.message);
+            loadStations();
+            renderTable();
+            if (res.status === "updated" && typeof clearCertifiedStationAdditionModal === "function") clearStationModal();
+        })
+        .catch(err => {
+            console.error(err);
+            alert("حدث خطأ أثناء الحفظ");
+        });
 }
 /*==========
 مسح الفترة الزمنية للاعداد
