@@ -495,7 +495,7 @@
 
 </html>
 <script>
-  const scriptURL = "https://script.google.com/macros/s/AKfycbzZ9hsgPh_WU7kbsIEePfJ6UikV8bfgKV6ZaaAJxHYaAXxIqy-otS7s8B60HVY0Weq6/exec";
+  const scriptURL = "https://script.google.com/macros/s/AKfycbzrJbVBvjrpuQSEcTTFTR3DRJjtqQE_O5PzJxFa_xb4QWHgp1RxR0AaIOOu5MG6SvA3sw/exec";
   const preparingScriptURL = "https://script.google.com/macros/s/AKfycbzp6aEwAJW9TAnV4aUn64YrtugcslqV_HsZ3DE_bY_ZuHIX60zhrtwTyDjWJek6VQ/exec";
 
    const userEmail = sessionStorage.getItem("email");
@@ -745,6 +745,7 @@ async function loadStations() {
                     const stationNames = Array.isArray(data.stations) ? data.stations : [];
                     const fromDates = Array.isArray(data.fromDates) ? data.fromDates : [];
                     const toDates = Array.isArray(data.toDates) ? data.toDates : [];
+                    const version = Array.isArray(data.version) ? data.version : [];
                     const branchStations = new Array(stationNames.length);
 
                     for (let i = 0; i < stationNames.length; i++) {
@@ -753,7 +754,8 @@ async function loadStations() {
                             name: stationNames[i],
                             branch: branch,
                             start: convertToMonth(fromDates[i]),
-                            end: convertToMonth(toDates[i])
+                            end: convertToMonth(toDates[i]),
+                            version: version[i] ?? ""
                         };
                     }
                     return branchStations;
@@ -1218,14 +1220,18 @@ function renderTable() {
         // STATION NAME
         // =================================================
 
-        const stationLink =
-            document.createElement("span");
+        const stationLink = document.createElement("span");
+          stationLink.className = "station-link";
+          stationLink.textContent = station.name || "";
 
-        stationLink.className =
-            "station-link";
+        const versionLabel = document.createElement("span");
+          versionLabel.className = "station-version";
+          versionLabel.textContent = station.version !== ""
+              ? ` (إصدار ${station.version})`
+              : "";
 
-        stationLink.textContent =
-            station.name || "";
+          wrapper.appendChild(stationLink);
+          wrapper.appendChild(versionLabel);
 
 
         stationLink.addEventListener(
@@ -1235,16 +1241,8 @@ function renderTable() {
                 openStation(
                     station.name
                 );
-
             }
-        );
-
-
-        wrapper.appendChild(
-            stationLink
-        );
-
-
+        );    
         // =================================================
         // PROGRESS
         // =================================================
