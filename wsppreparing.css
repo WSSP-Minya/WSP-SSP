@@ -406,6 +406,14 @@ th .year {
 .actions {
     margin-top: 7px;
 }
+.station-version {
+    color: #196fd2;
+    font-size: 14px;
+    font-weight: bold;
+    margin-left: 6px;
+    white-space: nowrap;
+    direction: rtl;
+}
 
 
 /* =========================================================
