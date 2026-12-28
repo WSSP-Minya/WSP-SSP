@@ -1556,7 +1556,7 @@ stationSelectModal.addEventListener("change", () => {
     }
     startPeriodModal.value = convertToMonth(station.start);
     endPeriodModal.value = convertToMonth(station.end);
-    const version = Number(station.version) || 0;
+    const version = Number(station.version) || 1;
     const expiryDate = new Date(station.certifiedDate);
     expiryDate.setFullYear(expiryDate.getFullYear() + 2);
     versionModal.value = station.certifiedDate && !isNaN(expiryDate.getTime()) && new Date() >= expiryDate ? version + 1 : version;
@@ -1662,103 +1662,6 @@ function clearStationPeriod(stationName) {
     }).catch(err => {
         console.error("Clear period error:", err);
         alert("حدث خطأ أثناء مسح الفترة الزمنية");
-    });
-}
-
-// تحديد فترة الإعداد
-function submitStation() {
-    const branchSelect = document.getElementById("branchmodalselect");
-    const stationSelect = document.getElementById("stationmodalselect");
-    const fromInput = document.getElementById("startperiodmodal");
-    const toInput = document.getElementById("endperiodmodal");
-    const versionInput = document.getElementById("versionmodal");
-    const branch = branchSelect ? branchSelect.value : "";
-    const station = stationSelect ? stationSelect.value : "";
-    const fromDates = fromInput ? fromInput.value : "";
-    const toDates = toInput ? toInput.value : "";
-    const version = versionInput ? versionInput.value : "";
-    if (!branch || !station) {
-        alert("يرجى اختيار الفرع والمحطة!");
-        return;
-    }
-    if (!fromDates && !toDates) {
-        alert("يرجى إدخال قيمة From أو To على الأقل!");
-        return;
-    }
-    const params = new URLSearchParams({
-        action: "savePreparingStation",
-        branch: branch,
-        station: station,
-        from: fromDates,
-        to: toDates,
-        version: version
-    });
-    fetch(scriptURL, { method: "POST", body: params })
-        .then(res => res.json())
-        .then(res => {
-            alert(res.message);
-            loadStations();
-            renderTable();
-            if (res.status === "updated" && typeof clearCertifiedStationAdditionModal === "function") clearStationModal();
-        })
-        .catch(err => {
-            console.error(err);
-            alert("حدث خطأ أثناء الحفظ");
-        });
-}
-/*==========
-مسح الفترة الزمنية للاعداد
-============*/
-function clearStationPeriod(stationName) {
-
-    if (!stationName) {
-        alert("لم يتم تحديد المحطة!");
-        return;
-    }
-
-    const station = stations.find(s => String(s.name || "").trim() === String(stationName).trim());
-    if (!station) {
-        alert("لم يتم العثور على المحطة: " + stationName);
-        return;
-    }
-
-    if (!confirm(
-        "هل أنت متأكد من تاريخ بداية ونهاية إعداد الخطة لمحطة:\n\n" + stationName)) {
-        return;
-    }
-
-    const params = new URLSearchParams({
-        action: "savePreparingStation",
-        branch: station.branch,
-        station: station.name,
-        from: "",
-        to: ""
-    });
-
-    fetch(scriptURL, {
-        method: "POST",
-        body: params
-    })
-    .then(res => res.json())
-    .then(res => {
-
-        console.log("Clear period response:", res);
-
-        alert(res.message);
-
-        if (res.status === "updated") {
-
-            // إعادة تحميل المحطات
-            loadStations();
-
-        }
-
-    })
-    .catch(err => {
-
-        console.error("Clear period error:", err);
-        alert("حدث خطأ أثناء مسح الفترة الزمنية");
-
     });
 }
 /* =========================================================
